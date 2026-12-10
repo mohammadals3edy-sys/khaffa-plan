@@ -782,6 +782,19 @@ h3 { font-size: 17px; font-weight: 800; color: var(--emerald); }
     return "مؤشرك يشير إلى أن رحلتك تستحق خطة أطول نفَساً وروتيناً مستداماً، ويُستحسن أن ترافقها متابعة مختص.";
   }
 
+  // تمرير معرّفات الإعلان (fbclid / ttclid / gclid / utm_*) إلى صفحة الطلب
+  // حتى تُنسب عملية الشراء في المتجر إلى الإعلان الذي جاء منه الزائر
+  function withAdParams(url) {
+    try {
+      const src = new URLSearchParams(window.location.search);
+      const u = new URL(url);
+      src.forEach(function (v, k) {
+        if (/^(fbclid|ttclid|gclid|utm_[a-z]+)$/i.test(k) && !u.searchParams.has(k)) u.searchParams.set(k, v);
+      });
+      return u.toString();
+    } catch (e) { return url; }
+  }
+
   /* ════════ عرض النتيجة ════════ */
   function renderResult() {
     const r = compute();
@@ -838,7 +851,7 @@ h3 { font-size: 17px; font-weight: 800; color: var(--emerald); }
       ul.appendChild(li);
     });
 
-    $("orderBtn").href = r.pkgKey === "premium" ? CONFIG.CHECKOUT_URL_PREMIUM : CONFIG.CHECKOUT_URL_BASIC;
+    $("orderBtn").href = withAdParams(r.pkgKey === "premium" ? CONFIG.CHECKOUT_URL_PREMIUM : CONFIG.CHECKOUT_URL_BASIC);
     $("orderBtn").dataset.pkg = r.pkgKey;
 
     // رسالة واتساب الجاهزة
