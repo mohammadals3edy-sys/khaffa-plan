@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F6">
+<title>خفة | مستشارك الذكي لخطة التوازن والرشاقة</title>
+<meta name="claude:search" content="تقييم تفاعلي بالعربية من متجر خفة: يجيب الزائر عن أربعة أسئلة حول هدفه وتحديه اليومي وقياساته، ثم يحصل على تقرير بمؤشر كتلة الجسم واحتياج الماء وباقة مقترحة مع زر طلب وزر واتساب. تصميم فاخر بالأخضر الزمردي والذهبي للجوال. Quiz funnel, BMI calculator, خطة رشاقة.">
+<meta name="description" content="تقييم مجاني مخصص من متجر خفة: أجب على 4 أسئلة بسيطة واكتشف الخطة والباقة الأنسب لنمط حياتك.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   CONFIG — جميع الإعدادات القابلة للتعديل في مكان واحد
+   ════════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  // رقم واتساب بالصيغة الدولية بدون + أو أصفار (مثال السعودية: 9665XXXXXXXX)
+  WHATSAPP_NUMBER: "966546598125",
+
+  // روابط صفحات الطلب
+  CHECKOUT_URL_BASIC:   "https://soul-and-body-store.youcan.store/products/serva-original",   // رابط الباقة الأساسية
+  CHECKOUT_URL_PREMIUM: "https://soul-and-body-store.youcan.store/products/serva-original",  // رابط الباقة المتكاملة
+
+  // أكواد التتبع — اتركها فارغة "" لتعطيلها
+  TIKTOK_PIXEL_ID: "",          // مثال: "CXXXXXXXXXXXXXXXXXXX"
+  GA_MEASUREMENT_ID: "",        // مثال: "G-XXXXXXXXXX"
+
+  // الحد الفاصل (كجم): إذا كان الفرق المطلوب أكبر منه تُرشَّح الباقة المتكاملة
+  PREMIUM_THRESHOLD_KG: 7,
+
+  // مدة شاشة التحليل بالمللي ثانية
+  ANALYSIS_DURATION_MS: 2500,
+
+  // بيانات الباقات (السعر اختياري: اتركه "" لإخفائه)
+  PACKAGES: {
+    basic: {
+      name: "باقة البداية الخفيفة",
+      subtitle: "كورس الشهر الواحد",
+      price: "",
+      badge: "الأنسب لهدفك",
+      features: [
+        "مكونات مختارة بعناية ومعايير جودة عالية",
+        "استخدام يومي بسيط لا يغيّر روتينك",
+        "إرشادات بدء سريعة من فريق خفة",
+        "الدفع عند الاستلام وتوصيل لجميع مدن الخليج"
+      ]
+    },
+    premium: {
+      name: "باقة التحول المتكاملة",
+      subtitle: "كورس الشهرين + الدليل الغذائي الخليجي المرن مجاناً",
+      price: "",
+      badge: "الترشيح الأمثل لك",
+      features: [
+        "مكونات مختارة بعناية ومعايير جودة عالية",
+        "الدليل الغذائي الخليجي المرن — حصري لعملاء خفة، مبني على أكلاتك المعتادة",
+        "مدة كافية لبناء عادة ثابتة بدل البدايات المتقطعة",
+        "استخدام يومي بسيط يناسب الدوام والسفر والعزايم",
+        "متابعة من فريق خفة عبر واتساب، والدفع عند الاستلام"
+      ]
+    }
+  }
+};
+</script>
+
+<!-- ════════ أكواد التتبع (تُحمَّل تلقائياً عند تعبئة المعرّفات في CONFIG) ════════ -->
+<script>
+/* ---- TikTok Pixel ---- */
+if (CONFIG.TIKTOK_PIXEL_ID) {
+  !function (w, d, t) {
+    w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || [];
+    ttq.methods = ["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];
+    ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } };
+    for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+    ttq.instance = function (t) { for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]); return e };
+    ttq.load = function (e, n) {
+      var i = "https://analytics.tiktok.com/i18n/pixel/events.js";
+      ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = i; ttq._t = ttq._t || {}; ttq._t[e] = +new Date; ttq._o = ttq._o || {}; ttq._o[e] = n || {};
+      var o = d.createElement("script"); o.type = "text/javascript"; o.async = !0; o.src = i + "?sdkid=" + e + "&lib=" + t;
+      var a = d.getElementsByTagName("script")[0]; a.parentNode.insertBefore(o, a)
+    };
+    ttq.load(CONFIG.TIKTOK_PIXEL_ID); ttq.page();
+  }(window, document, "ttq");
+}
+
+/* ---- Google Analytics (GA4) ---- */
+if (CONFIG.GA_MEASUREMENT_ID) {
+  var gaScript = document.createElement("script");
+  gaScript.async = true;
+  gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + CONFIG.GA_MEASUREMENT_ID;
+  document.head.appendChild(gaScript);
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("config", CONFIG.GA_MEASUREMENT_ID);
+}
+
+/* ---- دالة موحدة لإرسال الأحداث: StartQuiz / ViewResult / InitiateCheckout ---- */
+function trackEvent(name, params) {
+  params = params || {};
+  try { if (window.ttq && typeof ttq.track === "function") ttq.track(name, params); } catch (e) {}
+  try { if (typeof window.gtag === "function") gtag("event", name, params); } catch (e) {}
+}
+</script>
+
+<style>
+:root {
+  --bg: #FAF9F6;
+  --card: #FFFFFF;
+  --emerald: #0F3D3E;
+  --emerald-soft: #1D5556;
+  --emerald-tint: #EEF3F2;
+  --gold: #C5A059;
+  --gold-deep: #A9853F;
+  --gold-tint: #F7F1E4;
+  --ink: #1C2B2B;
+  --muted: #5F6E6C;
+  --line: #E9E6DE;
+  --error: #A8412F;
+  --radius: 20px;
+  --shadow: 0 1px 2px rgba(15,61,62,.04), 0 12px 32px -12px rgba(15,61,62,.14);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: "Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.75;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font-family: inherit; }
+button { cursor: pointer; border: none; background: none; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* ── الشريط العلوي ── */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(250,249,246,.92);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-inner {
+  max-width: 560px; margin: 0 auto;
+  display: grid; grid-template-columns: 44px 1fr 44px; align-items: center;
+  padding: 10px 16px 8px;
+}
+.brand { text-align: center; line-height: 1.1; }
+.brand-name { font-size: 24px; font-weight: 800; color: var(--emerald); letter-spacing: .5px; }
+.brand-latin { font-size: 10px; letter-spacing: 4px; color: var(--gold-deep); font-weight: 500; }
+.back-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--emerald);
+  transition: background .2s, opacity .25s, visibility .25s;
+}
+.back-btn:hover { background: var(--emerald-tint); }
+.back-btn[hidden] { display: grid; visibility: hidden; opacity: 0; }
+.back-btn svg { width: 20px; height: 20px; }
+.step-count { font-size: 13px; color: var(--muted); text-align: left; font-weight: 500; white-space: nowrap; }
+.progress { height: 3px; background: var(--line); }
+.progress-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(to left, var(--emerald), var(--gold));
+  border-radius: 0 3px 3px 0;
+  transition: width .6s cubic-bezier(.22,.8,.25,1);
+}
+
+/* ── الشاشات ── */
+main { max-width: 560px; margin: 0 auto; padding: 20px 16px calc(40px + env(safe-area-inset-bottom)); }
+.screen { display: none; }
+.screen.active { display: block; animation: rise .5s cubic-bezier(.22,.8,.25,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .screen.active { animation: none; }
+  .progress-fill { transition: none; }
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(15,61,62,.05);
+  padding: 28px 22px;
+}
+.card + .card { margin-top: 16px; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--gold-tint); color: #7A5E24;
+  border: 1px solid rgba(197,160,89,.45);
+  border-radius: 999px; padding: 5px 14px;
+  font-size: 13px; font-weight: 700;
+}
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+h1 { font-size: clamp(26px, 7.2vw, 34px); line-height: 1.45; font-weight: 800; color: var(--emerald); text-wrap: balance; }
+h2 { font-size: clamp(20px, 5.6vw, 24px); line-height: 1.55; font-weight: 800; color: var(--emerald); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 800; color: var(--emerald); }
+.lead { color: var(--muted); font-size: 16.5px; }
+.eyebrow { font-size: 13px; font-weight: 700; color: var(--gold-deep); margin-bottom: 6px; }
+
+/* ── الأزرار ── */
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 56px; padding: 12px 20px;
+  border-radius: 16px; font-size: 17px; font-weight: 700; text-decoration: none;
+  transition: transform .15s, box-shadow .2s, background .2s, opacity .2s;
+  line-height: 1.4; text-align: center;
+}
+.btn:active { transform: scale(.985); }
+.btn-emerald { background: var(--emerald); color: #fff; box-shadow: 0 10px 24px -10px rgba(15,61,62,.55); }
+.btn-emerald:hover { background: var(--emerald-soft); }
+.btn-gold {
+  background: linear-gradient(135deg, #D2B06C, var(--gold) 55%, #B8924A);
+  color: #0B2E2F; box-shadow: 0 12px 26px -10px rgba(169,133,63,.7);
+}
+.btn-gold small { display: block; font-size: 13px; font-weight: 500; opacity: .85; }
+.btn-outline { border: 1.5px solid var(--emerald); color: var(--emerald); background: #fff; }
+.btn-outline:hover { background: var(--emerald-tint); }
+.btn-outline svg { width: 20px; height: 20px; flex: none; }
+.btn-text { color: var(--muted); font-size: 15px; min-height: 44px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ── الشاشة الترحيبية ── */
+.hero { text-align: center; padding: 36px 22px 30px; position: relative; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
+  background: linear-gradient(to left, var(--emerald), var(--gold), var(--emerald));
+}
+.hero h1 { margin: 18px 0 14px; }
+.hero .lead { margin-bottom: 26px; }
+.trust { margin-top: 16px; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
+.trust span + span::before { content: "•"; color: var(--gold); margin-inline-end: 10px; }
+.ornament { width: 64px; height: 64px; margin: 0 auto 4px; color: var(--gold); }
+
+/* ── الخيارات ── */
+.options { display: grid; gap: 12px; margin-top: 20px; }
+.option {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  text-align: right; padding: 16px; min-height: 68px;
+  background: #fff; border: 1.5px solid var(--line); border-radius: 16px;
+  font-size: 16.5px; font-weight: 500; line-height: 1.6; color: var(--ink);
+  transition: border-color .2s, background .2s, transform .15s, box-shadow .2s;
+}
+.option:hover { border-color: rgba(15,61,62,.35); }
+.option:active { transform: scale(.99); }
+.option .num {
+  flex: none; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--emerald-tint); color: var(--emerald); font-weight: 700; font-size: 15px;
+  transition: background .2s, color .2s;
+}
+.option.selected { border-color: var(--emerald); background: var(--emerald-tint); box-shadow: 0 0 0 3px rgba(15,61,62,.08); }
+.option.selected .num { background: var(--emerald); color: #fff; }
+
+/* ── النموذج ── */
+.field { margin-top: 18px; }
+.field label, .field .label { display: block; font-weight: 700; font-size: 15.5px; margin-bottom: 8px; color: var(--emerald); }
+.segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.segmented button {
+  min-height: 54px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff;
+  font-size: 17px; font-weight: 700; color: var(--ink);
+  transition: border-color .2s, background .2s, color .2s;
+}
+.segmented button[aria-checked="true"] { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+.input-wrap { position: relative; }
+.input-wrap input {
+  width: 100%; height: 56px; border: 1.5px solid var(--line); border-radius: 14px;
+  padding: 0 16px; padding-inline-end: 56px;
+  font-size: 18px; font-weight: 500; color: var(--ink); background: #fff;
+  transition: border-color .2s, box-shadow .2s;
+  appearance: none; -webkit-appearance: none;
+}
+.input-wrap input::placeholder { color: #A9B2B0; font-weight: 400; }
+.input-wrap input:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(15,61,62,.1); }
+.input-wrap .unit { position: absolute; inset-inline-end: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 15px; pointer-events: none; }
+.field.invalid input, .field.invalid .segmented button { border-color: var(--error); }
+.error { display: none; color: var(--error); font-size: 14px; margin-top: 6px; font-weight: 500; }
+.field.invalid .error { display: block; }
+.form-actions { margin-top: 26px; }
+.privacy-note { font-size: 13.5px; color: var(--muted); text-align: center; margin-top: 12px; }
+
+/* ── شاشة التحليل ── */
+.analysis { text-align: center; padding: 56px 22px; }
+.spinner { width: 76px; height: 76px; margin: 0 auto 26px; position: relative; }
+.spinner::before, .spinner::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; }
+.spinner::before { border-color: var(--line); }
+.spinner::after { border-top-color: var(--gold); border-right-color: var(--emerald); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.analysis-msg { font-size: 18px; font-weight: 700; color: var(--emerald); min-height: 64px; transition: opacity .25s; }
+.analysis-msg.fade { opacity: 0; }
+.analysis-bar { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 18px auto 0; max-width: 240px; }
+.analysis-bar i { display: block; height: 100%; width: 0; background: linear-gradient(to left, var(--emerald), var(--gold)); }
+
+/* ── النتيجة ── */
+.report-head { text-align: center; margin-bottom: 18px; }
+.report-head h1 { font-size: clamp(24px, 6.6vw, 30px); margin-top: 12px; }
+.report-head p { color: var(--muted); font-size: 15.5px; margin-top: 6px; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.metric { background: var(--bg); border-radius: 14px; padding: 12px 6px; text-align: center; }
+.metric.accent { background: var(--emerald); color: #fff; }
+.metric .k { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.metric.accent .k { color: rgba(255,255,255,.8); }
+.metric .v { font-size: 24px; font-weight: 800; color: var(--emerald); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.metric.accent .v { color: #fff; }
+.metric .u { font-size: 12.5px; color: var(--muted); }
+.metric.accent .u { color: rgba(255,255,255,.8); }
+.row { display: flex; gap: 14px; align-items: flex-start; padding-top: 18px; margin-top: 18px; border-top: 1px solid var(--line); }
+.row .icon { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--gold-tint); color: var(--gold-deep); display: grid; place-items: center; }
+.row .icon svg { width: 22px; height: 22px; }
+.row .body { flex: 1; min-width: 0; }
+.row .title { font-weight: 700; color: var(--emerald); font-size: 16px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; justify-content: space-between; }
+.row .title b { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.row p { font-size: 15px; color: var(--muted); }
+.bmi-scale { position: relative; height: 8px; border-radius: 8px; margin: 14px 0 6px; background: linear-gradient(to left, #9CC3D5 0 14%, #7FB69A 14% 40%, #E3C377 40% 60%, #D49A6A 60% 100%); }
+.bmi-marker { position: absolute; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid var(--emerald); transform: translate(50%, -50%); box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.bmi-ticks { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+.note { background: var(--gold-tint); border-radius: 12px; padding: 10px 14px; font-size: 14.5px; color: #6B5320; margin-top: 14px; }
+.diagnosis p { font-size: 16px; color: var(--ink); margin-top: 8px; }
+.diagnosis .chip { display: inline-block; background: var(--emerald-tint); color: var(--emerald); font-weight: 700; font-size: 14px; border-radius: 10px; padding: 6px 12px; margin-top: 10px; }
+
+.package { border: 1.5px solid var(--gold); position: relative; padding-top: 34px; background: linear-gradient(180deg, #FFFDF8, #fff 40%); }
+.package .ribbon {
+  position: absolute; top: -14px; inset-inline-start: 22px;
+  background: var(--gold); color: #0B2E2F; font-weight: 800; font-size: 13.5px;
+  padding: 4px 14px; border-radius: 999px;
+}
+.package h2 { font-size: 23px; }
+.package .sub { color: var(--gold-deep); font-weight: 700; font-size: 16px; margin-top: 2px; }
+.package .price { margin-top: 10px; font-size: 22px; font-weight: 800; color: var(--emerald); }
+.package .why { font-size: 15.5px; color: var(--muted); margin-top: 10px; }
+.features { list-style: none; margin-top: 16px; display: grid; gap: 12px; }
+.features li { display: flex; gap: 10px; font-size: 16px; line-height: 1.65; }
+.features li::before {
+  content: ""; flex: none; width: 22px; height: 22px; margin-top: 3px; border-radius: 50%;
+  background: var(--emerald) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat;
+}
+.cta-stack { display: grid; gap: 12px; margin-top: 22px; }
+.disclaimer { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 20px; line-height: 1.8; }
+.restart-wrap { text-align: center; margin-top: 8px; }
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="back-btn" id="backBtn" type="button" aria-label="رجوع" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <div class="brand">
+      <div class="brand-name">خفة</div>
+      <div class="brand-latin">KHAFFA</div>
+    </div>
+    <div class="step-count" id="stepCount" aria-live="polite"></div>
+  </div>
+  <div class="progress" role="progressbar" aria-label="تقدم التقييم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ═══ الشاشة الترحيبية ═══ -->
+  <section class="screen active" id="screen-hero">
+    <div class="card hero">
+      <svg class="ornament" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" opacity=".35"/>
+        <path d="M32 46c0-12 4-20 14-26-1 12-5 20-14 26zM32 46c0-9-3-15-11-20 1 9 4 15 11 20zM32 50V38" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="badge">تقييم مجاني مخصص — متجر خفة</span>
+      <h1>اكتشف الخطة المثالية لتوازن جسمك ونمط حياتك خلال 45 ثانية</h1>
+      <p class="lead">أجب على 4 أسئلة بسيطة لنصمم لك توصية عملية تناسب طبيعة يومك وأكلك المعتاد، مع ترشيح الباقة الأنسب لتحقيق هدفك بثبات.</p>
+      <button class="btn btn-emerald" id="startBtn" type="button">ابدأ التقييم الآن</button>
+      <div class="trust"><span>خصوصية تامة</span><span>نتائج فورية</span><span>مصمم لنمط الحياة الخليجي</span></div>
+    </div>
+  </section>
+
+  <!-- ═══ الخطوة 1: الهدف ═══ -->
+  <section class="screen" id="screen-goal">
+    <div class="card">
+      <div class="eyebrow">هدفك</div>
+      <h2 id="goalQ">ما النتيجة التي تطمح للوصول إليها خلال الفترة القادمة؟</h2>
+      <div class="options" id="goalOptions" role="radiogroup" aria-labelledby="goalQ"></div>
+    </div>
+  </section>
+
+  <!-- ═══ الخطوة 2: التحدي ═══ -->
+  <section class="screen" id="screen-challenge">
+    <div class="card">
+      <div class="eyebrow">تحديك اليومي</div>
+      <h2 id="challengeQ">ما أكثر عائق يواجهك عند محاولة الالتزام بنظام غذائي؟</h2>
+      <div class="options" id="challengeOptions" role="radiogroup" aria-labelledby="challengeQ"></div>
+    </div>
+  </section>
+
+  <!-- ═══ الخطوة 3: القياسات ═══ -->
+  <section class="screen" id="screen-metrics">
+    <div class="card">
+      <div class="eyebrow">قياساتك</div>
+      <h2>أدخل بياناتك لنحسب مؤشراتك بدقة:</h2>
+      <form id="metricsForm" novalidate>
+        <div class="field" id="f-sex">
+          <span class="label" id="sexLabel">الجنس</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="sexLabel">
+            <button type="button" role="radio" aria-checked="false" data-sex="male">ذكر</button>
+            <button type="button" role="radio" aria-checked="false" data-sex="female">أنثى</button>
+          </div>
+          <div class="error" role="alert">فضلاً اختر الجنس.</div>
+        </div>
+        <div class="field" id="f-weight">
+          <label for="weight">الوزن الحالي</label>
+          <div class="input-wrap">
+            <input id="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="مثال: 82" maxlength="6">
+            <span class="unit">كجم</span>
+          </div>
+          <div class="error" role="alert"></div>
+        </div>
+        <div class="field" id="f-height">
+          <label for="height">الطول</label>
+          <div class="input-wrap">
+            <input id="height" type="text" inputmode="decimal" autocomplete="off" placeholder="مثال: 168" maxlength="6">
+            <span class="unit">سم</span>
+          </div>
+          <div class="error" role="alert"></div>
+        </div>
+        <div class="field" id="f-target">
+          <label for="target">الوزن المستهدف</label>
+          <div class="input-wrap">
+            <input id="target" type="text" inputmode="decimal" autocomplete="off" placeholder="مثال: 72" maxlength="6">
+            <span class="unit">كجم</span>
+          </div>
+          <div class="error" role="alert"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-emerald" type="submit">اعرض نتيجتي</button>
+          <p class="privacy-note">بياناتك تُستخدم لحساب نتيجتك على جهازك فقط ولا تُحفظ لدينا.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ═══ شاشة التحليل ═══ -->
+  <section class="screen" id="screen-analysis">
+    <div class="card analysis">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="analysis-msg" id="analysisMsg" role="status" aria-live="polite"></div>
+      <div class="analysis-bar"><i id="analysisBar"></i></div>
+    </div>
+  </section>
+
+  <!-- ═══ الخطوة 4: النتيجة ═══ -->
+  <section class="screen" id="screen-result">
+    <div class="report-head">
+      <span class="badge">تقريرك الاستشاري الخاص</span>
+      <h1>خطة التوازن المقترحة لك</h1>
+      <p id="reportGoal"></p>
+    </div>
+
+    <div class="card">
+      <h3>ملخص مؤشراتك</h3>
+      <div class="metrics">
+        <div class="metric"><div class="k">الوزن الحالي</div><div class="v" id="rCurrent"></div><div class="u">كجم</div></div>
+        <div class="metric"><div class="k">الوزن المستهدف</div><div class="v" id="rTarget"></div><div class="u">كجم</div></div>
+        <div class="metric accent"><div class="k">الفرق المطلوب</div><div class="v" id="rDiff"></div><div class="u">كجم</div></div>
+      </div>
+
+      <div class="row">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-6"/></svg></div>
+        <div class="body">
+          <div class="title"><span>مؤشر كتلة الجسم (BMI)</span><b id="rBmi"></b></div>
+          <div class="bmi-scale" aria-hidden="true"><span class="bmi-marker" id="bmiMarker"></span></div>
+          <div class="bmi-ticks" aria-hidden="true"><span>18.5</span><span>25</span><span>30</span><span>+35</span></div>
+          <p id="rBmiText" style="margin-top:8px"></p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.500 6-11 6-11z"/></svg></div>
+        <div class="body">
+          <div class="title"><span>احتياجك اليومي من الماء</span><b><span id="rWater"></span> <span style="font-size:14px;font-weight:700">لتر</span></b></div>
+          <p>تقدير تقريبي بحسب وزنك — وزّعه على يومك، وزِد قليلاً في الأجواء الحارة أو مع النشاط.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div class="body">
+          <div class="title"><span>وتيرة متدرجة مقترحة</span><b id="rWeeks" style="font-size:18px"></b></div>
+          <p>مدة تقديرية بوتيرة هادئة (نصف كيلو إلى كيلو أسبوعياً)، وتختلف من شخص لآخر.</p>
+        </div>
+      </div>
+
+      <div class="note" id="rNote" hidden></div>
+    </div>
+
+    <div class="card diagnosis">
+      <h3>قراءتنا لنمط يومك</h3>
+      <span class="chip" id="rChallengeChip"></span>
+      <p id="rDiagnosis"></p>
+    </div>
+
+    <div class="card package" id="packageCard">
+      <span class="ribbon" id="pkgBadge"></span>
+      <div class="eyebrow">الباقة المقترحة لك</div>
+      <h2 id="pkgName"></h2>
+      <div class="sub" id="pkgSub"></div>
+      <div class="price" id="pkgPrice" hidden></div>
+      <p class="why" id="pkgWhy"></p>
+      <ul class="features" id="pkgFeatures"></ul>
+    </div>
+
+    <div class="cta-stack">
+      <a class="btn btn-gold" id="orderBtn" href="#" rel="noopener">
+        <span>اطلب باقتك المقترحة الآن<small>الدفع عند الاستلام</small></span>
+      </a>
+      <a class="btn btn-outline" id="waBtn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.600 15.100L2 22l5.050-1.320A10 10 0 1012 2zm0 18.200a8.200 8.200 0 01-4.180-1.150l-.300-.180-3 .790.800-2.920-.200-.300A8.200 8.200 0 1112 20.200zm4.500-6.130c-.250-.120-1.460-.720-1.680-.800-.230-.080-.390-.120-.560.120-.160.250-.640.800-.780.970-.140.160-.290.180-.530.060a6.700 6.700 0 01-1.980-1.220 7.400 7.400 0 01-1.370-1.700c-.140-.250 0-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.560-1.340-.760-1.830-.200-.480-.400-.420-.560-.420h-.470a.900.900 0 00-.660.310c-.230.250-.860.840-.860 2.050s.880 2.380 1 2.540c.120.160 1.740 2.650 4.210 3.720.590.250 1.050.400 1.400.520.590.190 1.130.160 1.550.100.470-.070 1.460-.600 1.660-1.170.210-.580.210-1.070.150-1.170-.060-.110-.230-.170-.470-.290z"/></svg>
+        <span>استشر فريق خفة عبر واتساب</span>
+      </a>
+    </div>
+    <div class="restart-wrap"><button class="btn-text" id="restartBtn" type="button">إعادة التقييم</button></div>
+    <p class="disclaimer">هذا التقييم إرشادي لنمط الحياة ولا يُعد تشخيصاً أو استشارة طبية. إن كانت لديك حالة صحية، أو كنتِ حاملاً أو مرضعاً، فاستشر مختصاً قبل البدء بأي برنامج.</p>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ════════ المحتوى ════════ */
+  const GOALS = [
+    { text: "خسارة من 4 إلى 7 كجم واستعادة الخفة والنشاط.", short: "خسارة 4–7 كجم واستعادة الخفة والنشاط" },
+    { text: "خسارة من 8 إلى 15 كجم بشكل تدريجي ومستقر.", short: "خسارة 8–15 كجم بشكل تدريجي ومستقر" },
+    { text: "خسارة أكثر من 15 كجم وبناء روتين صحي مستدام.", short: "خسارة أكثر من 15 كجم وبناء روتين مستدام" },
+    { text: "التحكم في الشهية وتنسيق القوام دون حرمان.", short: "التحكم في الشهية وتنسيق القوام دون حرمان" }
+  ];
+
+  const CHALLENGES = [
+    {
+      text: "الجوع المفاجئ والرغبة في الحلويات والقهوة.",
+      short: "الجوع المفاجئ والرغبة في الحلويات",
+      diagnosis: "نوبات الجوع المفاجئ ليست ضعف إرادة؛ غالباً هي نتيجة فترات طويلة بين الوجبات أو يوم يبدأ بقهوة محلّاة بلا وجبة مشبعة. المنع التام للحلويات يزيد التعلّق بها، لذلك ما يناسبك هو دعم يومي منتظم وخطة مرنة تُبقي لقهوتك وحلاك مكاناً محسوباً في يومك، فتهدأ الرغبة تدريجياً دون شعور بالحرمان."
+    },
+    {
+      text: "ضيق الوقت وكثرة الارتباطات أو الطلب من المطاعم.",
+      short: "ضيق الوقت والطلب من المطاعم",
+      diagnosis: "يومك المزدحم لا يحتمل نظاماً يطلب منك تحضير خمس وجبات. المشكلة ليست في المطاعم نفسها بل في غياب خطة واضحة للاختيار منها. ما يناسبك هو روتين بسيط لا يأخذ أكثر من دقائق، مع دليل عملي يساعدك على اختيار طلبك بذكاء في الدوام والعزايم والسفر، فتلتزم دون أن تغيّر نمط حياتك."
+    },
+    {
+      text: "صعوبة الالتزام بالأنظمة القاسية والملل السريع.",
+      short: "صعوبة الالتزام والملل السريع",
+      diagnosis: "الأنظمة القاسية تنجح أسبوعين ثم تنهار، لأنها تتجاهل أنك تحب الكبسة وتجلس على سفرة العائلة. الملل إشارة إلى أن الخطة لا تشبهك. ما يناسبك هو خطة مرنة مبنية على أكلاتك المعتادة بكميات متوازنة وتنوّع أسبوعي، مع دعم منتظم يُبقيك على المسار — فالاستمرار الهادئ أنفع من الحماس المؤقت."
+    },
+    {
+      text: "بطء الاستجابة وثبات الوزن رغم المحاولات.",
+      short: "ثبات الوزن رغم المحاولات",
+      diagnosis: "ثبات الوزن بعد محاولات متكررة مُحبِط، لكنه شائع، وكثيراً ما يرتبط بالتنقل بين حرمان شديد وعودة سريعة، أو بقلة الماء والنوم. ما يناسبك ليس حرماناً أشد، بل انتظام أطول: روتين ثابت، شرب ماء كافٍ، ووجبات متوازنة تلتزم بها أسابيع متواصلة، مع متابعة تساعدك على ملاحظة التقدم خارج رقم الميزان أيضاً."
+    }
+  ];
+
+  const ANALYSIS_MESSAGES = [
+    "جاري تحليل مؤشر كتلة الجسم ومعدل التوازن...",
+    "مواءمة التوصيات مع نمط الوجبات اليومية...",
+    "تجهيز الباقة المقترحة ودليل الوجبات المرافق..."
+  ];
+
+  const LIMITS = { weight: [35, 250], height: [120, 220] };
+
+  /* ════════ الحالة ════════ */
+  const state = { goal: null, challenge: null, sex: null, weight: null, height: null, target: null };
+  const ORDER = ["hero", "goal", "challenge", "metrics", "analysis", "result"];
+  const PROGRESS = { hero: 0, goal: 20, challenge: 45, metrics: 70, analysis: 90, result: 100 };
+  const STEP_LABEL = { goal: "1 / 4", challenge: "2 / 4", metrics: "3 / 4", result: "4 / 4" };
+  let current = "hero";
+  let analysisTimers = [];
+
+  const $ = (id) => document.getElementById(id);
+
+  /* ════════ التنقل ════════ */
+  function show(name) {
+    clearAnalysis();
+    $("screen-" + current).classList.remove("active");
+    current = name;
+    $("screen-" + name).classList.add("active");
+    $("progressFill").style.width = PROGRESS[name] + "%";
+    $("progress").setAttribute("aria-valuenow", PROGRESS[name]);
+    $("stepCount").textContent = STEP_LABEL[name] || "";
+    $("backBtn").hidden = !(name === "goal" || name === "challenge" || name === "metrics");
+    window.scrollTo(0, 0);
+  }
+
+  $("backBtn").addEventListener("click", function () {
+    const i = ORDER.indexOf(current);
+    if (i > 0 && i <= 3) show(ORDER[i - 1]);
+  });
+
+  $("startBtn").addEventListener("click", function () {
+    trackEvent("StartQuiz");
+    show("goal");
+  });
+
+  /* ════════ خيارات الخطوتين 1 و2 ════════ */
+  function buildOptions(containerId, items, key, next) {
+    const box = $(containerId);
+    items.forEach(function (item, idx) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "option";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", "false");
+      const n = document.createElement("span");
+      n.className = "num"; n.textContent = idx + 1; n.setAttribute("aria-hidden", "true");
+      const t = document.createElement("span");
+      t.textContent = item.text;
+      b.append(n, t);
+      b.addEventListener("click", function () {
+        state[key] = idx;
+        box.querySelectorAll(".option").forEach(function (o, j) {
+          o.classList.toggle("selected", j === idx);
+          o.setAttribute("aria-checked", j === idx ? "true" : "false");
+        });
+        const from = current;
+        setTimeout(function () { if (current === from) show(next); }, 280);
+      });
+      box.appendChild(b);
+    });
+  }
+  buildOptions("goalOptions", GOALS, "goal", "challenge");
+  buildOptions("challengeOptions", CHALLENGES, "challenge", "metrics");
+
+  /* ════════ النموذج ════════ */
+  const sexButtons = document.querySelectorAll("[data-sex]");
+  sexButtons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.sex = b.dataset.sex;
+      sexButtons.forEach(function (x) { x.setAttribute("aria-checked", x === b ? "true" : "false"); });
+      $("f-sex").classList.remove("invalid");
+    });
+  });
+
+  // تحويل الأرقام العربية/الفارسية والفواصل إلى صيغة رقمية قياسية
+  function normalizeDigits(s) {
+    return String(s)
+      .replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 0x0660; })
+      .replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 0x06F0; })
+      .replace(/[٫,،]/g, ".")
+      .replace(/[^\d.]/g, "");
+  }
+  function parseNum(s) {
+    const clean = normalizeDigits(s);
+    if (!/^\d+(\.\d+)?$/.test(clean)) return NaN;
+    return parseFloat(clean);
+  }
+
+  ["weight", "height", "target"].forEach(function (id) {
+    const el = $(id);
+    el.addEventListener("input", function () {
+      const n = normalizeDigits(el.value);
+      if (n !== el.value) el.value = n;
+      $("f-" + id).classList.remove("invalid");
+    });
+  });
+
+  function setError(id, msg) {
+    const f = $("f-" + id);
+    if (msg) { f.classList.add("invalid"); if (id !== "sex") f.querySelector(".error").textContent = msg; }
+    else f.classList.remove("invalid");
+    return !msg;
+  }
+
+  function validate() {
+    const w = parseNum($("weight").value);
+    const h = parseNum($("height").value);
+    const t = parseNum($("target").value);
+    let ok = true, first = null;
+    function check(id, msg) { if (!setError(id, msg)) { ok = false; first = first || id; } }
+
+    check("sex", state.sex ? "" : "x");
+    check("weight", isNaN(w) ? "فضلاً أدخل وزنك الحالي بالأرقام."
+      : (w < LIMITS.weight[0] || w > LIMITS.weight[1]) ? "أدخل وزناً بين " + LIMITS.weight[0] + " و" + LIMITS.weight[1] + " كجم." : "");
+    check("height", isNaN(h) ? "فضلاً أدخل طولك بالسنتيمتر."
+      : (h < LIMITS.height[0] || h > LIMITS.height[1]) ? "أدخل طولاً بين " + LIMITS.height[0] + " و" + LIMITS.height[1] + " سم." : "");
+    check("target", isNaN(t) ? "فضلاً أدخل الوزن الذي تطمح إليه."
+      : (t < LIMITS.weight[0]) ? "أدخل وزناً مستهدفاً لا يقل عن " + LIMITS.weight[0] + " كجم."
+      : (!isNaN(w) && t >= w) ? "الوزن المستهدف يجب أن يكون أقل من وزنك الحالي." : "");
+
+    if (!ok) {
+      if (first !== "sex") $(first).focus();
+      else $("f-sex").scrollIntoView({ block: "center", behavior: "smooth" });
+      return false;
+    }
+    state.weight = w; state.height = h; state.target = t;
+    return true;
+  }
+
+  $("metricsForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!validate()) return;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    runAnalysis();
+  });
+
+  /* ════════ شاشة التحليل ════════ */
+  function clearAnalysis() {
+    analysisTimers.forEach(clearTimeout);
+    analysisTimers = [];
+  }
+
+  function runAnalysis() {
+    show("analysis");
+    const total = CONFIG.ANALYSIS_DURATION_MS;
+    const msg = $("analysisMsg");
+    const bar = $("analysisBar");
+    const slice = total / ANALYSIS_MESSAGES.length;
+
+    msg.classList.remove("fade");
+    msg.textContent = ANALYSIS_MESSAGES[0];
+    bar.style.transition = "none";
+    bar.style.width = "0";
+    void bar.offsetWidth;
+    bar.style.transition = "width " + total + "ms linear";
+    bar.style.width = "100%";
+
+    for (let i = 1; i < ANALYSIS_MESSAGES.length; i++) {
+      analysisTimers.push(setTimeout(function () { msg.classList.add("fade"); }, slice * i - 200));
+      analysisTimers.push(setTimeout(function () {
+        msg.textContent = ANALYSIS_MESSAGES[i];
+        msg.classList.remove("fade");
+      }, slice * i));
+    }
+    analysisTimers.push(setTimeout(function () {
+      renderResult();
+      show("result");
+    }, total));
+  }
+
+  /* ════════ الحسابات ════════ */
+  function fmt(n) { return String(Math.round(n * 10) / 10); }
+
+  function compute() {
+    const m = state.height / 100;
+    const bmi = state.weight / (m * m);
+    const targetBmi = state.target / (m * m);
+    const diff = state.weight - state.target;
+    const water = Math.min(3.7, Math.max(1.5, state.weight * 0.033));
+    const weeksMin = Math.max(1, Math.ceil(diff / 1));
+    const weeksMax = Math.max(weeksMin + 1, Math.ceil(diff / 0.5));
+    const pkgKey = diff > CONFIG.PREMIUM_THRESHOLD_KG ? "premium" : "basic";
+    return { bmi: bmi, targetBmi: targetBmi, diff: diff, water: water, weeksMin: weeksMin, weeksMax: weeksMax, pkgKey: pkgKey };
+  }
+
+  function bmiDescription(bmi) {
+    if (bmi < 18.5) return "مؤشرك أقل من النطاق المعتاد. الأولوية هنا للتغذية المتوازنة لا لخفض الوزن، وننصحك باستشارة مختص.";
+    if (bmi < 25) return "مؤشرك ضمن النطاق المتوازن. هدفك أقرب إلى تنسيق القوام والمحافظة على عادات ثابتة.";
+    if (bmi < 30) return "مؤشرك أعلى قليلاً من النطاق المتوازن — بداية مناسبة جداً، وخطوات صغيرة منتظمة تصنع فرقاً واضحاً.";
+    if (bmi < 35) return "مؤشرك أعلى من النطاق المتوازن. خطة متدرجة ومستقرة هي الأنسب لك، دون استعجال أو حرمان.";
+    return "مؤشرك يشير إلى أن رحلتك تستحق خطة أطول نفَساً وروتيناً مستداماً، ويُستحسن أن ترافقها متابعة مختص.";
+  }
+
+  /* ════════ عرض النتيجة ════════ */
+  function renderResult() {
+    const r = compute();
+    const goal = GOALS[state.goal];
+    const ch = CHALLENGES[state.challenge];
+    const underweight = r.bmi < 18.5;
+    const pkg = CONFIG.PACKAGES[r.pkgKey];
+
+    $("reportGoal").textContent = "هدفك: " + goal.short;
+    $("rCurrent").textContent = fmt(state.weight);
+    $("rTarget").textContent = fmt(state.target);
+    $("rDiff").textContent = fmt(r.diff);
+    $("rBmi").textContent = fmt(r.bmi);
+    $("rBmiText").textContent = bmiDescription(r.bmi);
+    $("rWater").textContent = fmt(r.water);
+    $("rWeeks").textContent = r.weeksMin + "–" + r.weeksMax + " أسبوعاً";
+
+    // موضع المؤشر على مقياس 15 → 40
+    const pos = Math.min(98, Math.max(2, ((r.bmi - 15) / 25) * 100));
+    $("bmiMarker").style.insetInlineStart = pos + "%";
+    $("bmiMarker").style.transform = "translate(50%, -50%)";
+
+    const note = $("rNote");
+    if (!underweight && r.targetBmi < 18.5) {
+      note.hidden = false;
+      note.textContent = "ملاحظة: الوزن المستهدف الذي اخترته أقل من النطاق المتوازن لطولك. قد يكون هدف أقرب إلى " +
+        fmt(18.5 * Math.pow(state.height / 100, 2)) + " كجم أو أكثر خياراً أنسب — وفريق خفة يسعد بمساعدتك في تحديده.";
+    } else { note.hidden = true; }
+
+    $("rChallengeChip").textContent = ch.short;
+    $("rDiagnosis").textContent = ch.diagnosis;
+
+    // الباقة
+    $("packageCard").hidden = underweight;
+    $("orderBtn").hidden = underweight;
+    $("orderBtn").style.display = underweight ? "none" : "";
+    $("packageCard").style.display = underweight ? "none" : "";
+
+    $("pkgBadge").textContent = pkg.badge;
+    $("pkgName").textContent = pkg.name;
+    $("pkgSub").textContent = pkg.subtitle;
+    $("pkgPrice").hidden = !pkg.price;
+    $("pkgPrice").textContent = pkg.price || "";
+    $("pkgWhy").textContent = r.pkgKey === "premium"
+      ? "لأن الفرق المطلوب " + fmt(r.diff) + " كجم، فأنت بحاجة إلى مدة كافية لتثبيت العادة لا إلى بداية قصيرة تنقطع. لذلك رشّحنا لك الباقة الأطول مع الدليل الغذائي المرافق."
+      : "لأن الفرق المطلوب " + fmt(r.diff) + " كجم، فبداية مركّزة لشهر واحد مناسبة لهدفك، ويمكنك التمديد لاحقاً متى رغبت.";
+    const ul = $("pkgFeatures");
+    ul.textContent = "";
+    pkg.features.forEach(function (f) {
+      const li = document.createElement("li");
+      const s = document.createElement("span");
+      s.textContent = f;
+      li.appendChild(s);
+      ul.appendChild(li);
+    });
+
+    $("orderBtn").href = r.pkgKey === "premium" ? CONFIG.CHECKOUT_URL_PREMIUM : CONFIG.CHECKOUT_URL_BASIC;
+    $("orderBtn").dataset.pkg = r.pkgKey;
+
+    // رسالة واتساب الجاهزة
+    const lines = [
+      "مرحباً فريق خفة، أكملت التقييم وأرغب في استشارتكم:",
+      "• الجنس: " + (state.sex === "male" ? "ذكر" : "أنثى"),
+      "• الوزن الحالي: " + fmt(state.weight) + " كجم",
+      "• الطول: " + fmt(state.height) + " سم",
+      "• الوزن المستهدف: " + fmt(state.target) + " كجم (الفرق " + fmt(r.diff) + " كجم)",
+      "• مؤشر كتلة الجسم: " + fmt(r.bmi),
+      "• الهدف: " + goal.short,
+      "• التحدي: " + ch.short
+    ];
+    if (!underweight) lines.push("• الباقة المقترحة: " + pkg.name);
+    $("waBtn").href = "https://wa.me/" + String(CONFIG.WHATSAPP_NUMBER).replace(/\D/g, "") +
+      "?text=" + encodeURIComponent(lines.join("\n"));
+
+    trackEvent("ViewResult", { package: r.pkgKey, weight_diff: Math.round(r.diff * 10) / 10, bmi: Math.round(r.bmi * 10) / 10 });
+  }
+
+  /* ════════ أزرار الإجراء ════════ */
+  $("orderBtn").addEventListener("click", function () {
+    trackEvent("InitiateCheckout", { content_type: "product", content_id: this.dataset.pkg, content_name: CONFIG.PACKAGES[this.dataset.pkg].name });
+  });
+  $("waBtn").addEventListener("click", function () {
+    trackEvent("Contact", { method: "whatsapp" });
+  });
+
+  $("restartBtn").addEventListener("click", function () {
+    state.goal = state.challenge = state.sex = state.weight = state.height = state.target = null;
+    document.querySelectorAll(".option").forEach(function (o) { o.classList.remove("selected"); o.setAttribute("aria-checked", "false"); });
+    sexButtons.forEach(function (b) { b.setAttribute("aria-checked", "false"); });
+    $("metricsForm").reset();
+    document.querySelectorAll(".field").forEach(function (f) { f.classList.remove("invalid"); });
+    show("hero");
+  });
+})();
+</script>
+</body>
+</html>
