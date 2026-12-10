@@ -25,6 +25,7 @@ const CONFIG = {
   CHECKOUT_URL_PREMIUM: "https://soul-and-body-store.youcan.store/products/serva-original",  // رابط الباقة المتكاملة
 
   // أكواد التتبع — اتركها فارغة "" لتعطيلها
+  META_PIXEL_ID: "",            // بكسل ميتا (فيسبوك/انستغرام) — مثال: "123456789012345"
   TIKTOK_PIXEL_ID: "",          // مثال: "CXXXXXXXXXXXXXXXXXXX"
   GA_MEASUREMENT_ID: "",        // مثال: "G-XXXXXXXXXX"
 
@@ -67,6 +68,18 @@ const CONFIG = {
 
 <!-- ════════ أكواد التتبع (تُحمَّل تلقائياً عند تعبئة المعرّفات في CONFIG) ════════ -->
 <script>
+/* ---- Meta Pixel (Facebook / Instagram) ---- */
+if (CONFIG.META_PIXEL_ID) {
+  !function (f, b, e, v, n, t, s) {
+    if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) };
+    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+    t = b.createElement(e); t.async = !0; t.src = v;
+    s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+  }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", CONFIG.META_PIXEL_ID);
+  fbq("track", "PageView");
+}
+
 /* ---- TikTok Pixel ---- */
 if (CONFIG.TIKTOK_PIXEL_ID) {
   !function (w, d, t) {
@@ -100,6 +113,12 @@ if (CONFIG.GA_MEASUREMENT_ID) {
 /* ---- دالة موحدة لإرسال الأحداث: StartQuiz / ViewResult / InitiateCheckout ---- */
 function trackEvent(name, params) {
   params = params || {};
+  try {
+    if (typeof window.fbq === "function") {
+      var META_STANDARD = { InitiateCheckout: 1, Contact: 1 };
+      fbq(META_STANDARD[name] ? "track" : "trackCustom", name, params);
+    }
+  } catch (e) {}
   try { if (window.ttq && typeof ttq.track === "function") ttq.track(name, params); } catch (e) {}
   try { if (typeof window.gtag === "function") gtag("event", name, params); } catch (e) {}
 }
